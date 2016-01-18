@@ -64,3 +64,11 @@ As you might already know, there are 6 event priorities, being dispatched in thi
 > No modifications to the event should be made under this priority
 
 Another point to note is that password input (and password confirm) as well as the custom registration steps defined in config.yml must come before steps added in events.
+
+## Handle events
+| Event | Description | Can be cancelled? |
+| :--: | :--: | :--: |
+| `HereAuth\Event\HereAuthAuthenticationEvent` | When a player auto-authed, registered or logged in with password, or when the player joined without registering (only for servers where ForceRegister is false) | ❌ |
+| `HereAuth\Event\HereAuthRegistrationCreationEvent` | When a user starts registering, this event is triggered so that other plugins can add registration steps to it | ❌ |
+| `HereAuth\Event\HereAuthLoginEvent` | When a user had registered before and AutoAuth or password auth matched | ✓ |
+| `HereAuth\Event\HereAuthRegistrationEvent` | When a user has registered | ❌ |
