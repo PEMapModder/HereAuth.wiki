@@ -1,4 +1,5 @@
 HereAuth
 ===
 
-Developer documentation: [Dev](Dev/)
+* Developer documentation: [Dev](Dev)
+* Setup guide: [Config](Config)
