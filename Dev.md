@@ -72,3 +72,12 @@ Another point to note is that password input (and password confirm) as well as t
 | `RegistrationCreation` | When a user starts registering, this event is triggered so that other plugins can add registration steps to it | ❌ |
 | `Login` | When a user had registered before and AutoAuth or password auth matched | ✓ |
 | `Registration` | When a user has registered | ❌ |
+
+## Imported hash algorithms
+In order to support database importing, "imported hash" will be implemented in a "register-and-get" style.
+
+While importing a specific database, the importer would identify the passwords in the database as encoded by a specific algorithm, then store it in the `multiHash` property of the account info with a _type_ of the algorithm. It will be deleted and converted into normal hash when player logins.
+
+This is also used by account renaming. When an account is renamed, the hash no longer works as the salt has been changed, and the player has to type the password again. In the meantime, the hash will be stored in the `multiHash` property, with the type being "rename".
+
+In order to provide store extra data other than merely the broad type of algorithm, for example, storing the salt too, types can be appended with a _suffix_, separated by a `;`.
