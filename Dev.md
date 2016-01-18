@@ -69,6 +69,6 @@ Another point to note is that password input (and password confirm) as well as t
 | Event (namespace `HereAuth\Event`) | Description | Can be cancelled? |
 | :--: | :--: | :--: |
 | `HereAuthAuthenticationEvent` | When a player auto-authed, registered or logged in with password, or when the player joined without registering (only for servers where ForceRegister is false) | ❌ |
-| `HereAuthRegistrationCreationEvent` | When a user starts registering, this event is triggered so that other plugins can add registration steps to it | ❌ |
+| `HereAuthRegistration` `CreationEvent` | When a user starts registering, this event is triggered so that other plugins can add registration steps to it | ❌ |
 | `HereAuthLoginEvent` | When a user had registered before and AutoAuth or password auth matched | ✓ |
 | `HereAuthRegistrationEvent` | When a user has registered | ❌ |
