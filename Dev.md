@@ -61,17 +61,57 @@ class MyEventListener implements Listener{
 As you might already know, there are 6 event priorities, being dispatched in this subsequent order: `LOWEST` -> `LOW` -> `NORMAL` -> `HIGH` -> `HIGHEST` -> `MONITOR`. However, you SHOULD NOT handle it at the `MONITOR` level so that event handlers after your one can see the step you added! As the PocketMine documentation says:
 
 > Event is listened to purely for monitoring the outcome of an event.
+>
 > No modifications to the event should be made under this priority
 
 Another point to note is that password input (and password confirm) as well as the custom registration steps defined in config.yml must come before steps added in events.
 
+## Change multi-factor authentication (MFA) behaviour
+`HereAuthMultiFactorAuthEvent` when MFA takes place for a player.
+
+#### Add a new type of MFA
+Plugins can carry out MFA when `HereAuthMultiFactorAuthEvent` is fired. Use the `HereAuthMultiFactorAuthEvent::addFailureEntry` method if the custom MFA failed.
+
+Example:
+
+```php
+class MyEventListener implements Listener{
+    /**
+     * @param HereAuthMultiFactorAuthEvent $event
+     *
+     * @ignoreCancelled true
+     */
+    public function handleMFA(HereAuthMultiFactorAuthEvent $event){
+        $user = $event->getUser();
+        $player = $event->getPlayer();
+        if($this->myOwnMFAFailsFor($player, $data)){
+            $event->addFailureEntry("my-mfa-type-name", "Invalid MyMFA check", $data);
+        }
+    }
+    public function myOwnMFAFailsFor(Player $player, &$data){
+        $data = SOME_PRINTABLE_STRING;
+        return A_BOOLEAN_VALUE;
+    }
+}
+```
+
+#### Disable a certain type of MFA
+A certain type of MFA can be cancelled using the `HereAuthMultiFactorAuthEvent::removeFailure` method.
+
+For example, to cancel skin MFA, an event handler of `HereAuthMultiFactorAuthEvent` can run `$event->removeFailure("skin");`. This returns true if skin MFA actually failed for that user, or false if skin MFA didn't run or the user passed it.
+
+There are infinite types of MFA, as other plugins can add new types anytime. However, these are the current types by HereAuth:
+* `skin` - skin MFA
+* `ip` - IP MFA
+
 ## Handle events
-| Event name (`****` in `HereAuth\Event\` `HereAuth****Event``) | Description | Can be cancelled? |
+| Event name (`****` in `HereAuth\Event\` `HereAuth****Event`) | Description | Can be cancelled? |
 | :--: | :--: | :--: |
 | `Authentication` | When a player auto-authed, registered or logged in with password, or when the player joined without registering (only for servers where ForceRegister is false) | ❌ |
 | `RegistrationCreation` | When a user starts registering, this event is triggered so that other plugins can add registration steps to it | ❌ |
 | `Login` | When a user had registered before and AutoAuth or password auth matched | ✓ |
 | `Registration` | When a user has registered | ❌ |
+| `MultiFactorAuth` | When a user undergoes MFA | ✓ |
 
 ## Imported hash algorithms
 In order to support database importing, "imported hash" will be implemented in a "register-and-get" style.
