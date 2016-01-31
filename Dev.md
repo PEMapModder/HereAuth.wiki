@@ -104,6 +104,11 @@ There are infinite types of MFA, as other plugins can add new types anytime. How
 * `skin` - skin MFA
 * `ip` - IP MFA
 
+#### Cancelling MFA
+If a `HereAuthMultiFactorAuthEvent` is cancelled, whether MFA fails or not, the user would automatically pass the MFA checking.
+
+`HereAuthMultiFactorAuthEvent` is cancelled when it is fired if the user has MFA timeout expired.
+
 ## Handle events
 | Event name (`****` in `HereAuth\Event\` `HereAuth****Event`) | Description | Can be cancelled? |
 | :--: | :--: | :--: |
