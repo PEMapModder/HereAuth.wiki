@@ -117,6 +117,7 @@ If a `HereAuthMultiFactorAuthEvent` is cancelled, whether MFA fails or not, the 
 | `Login` | When a user had registered before and AutoAuth or password auth matched | ✓ |
 | `Registration` | When a user has registered | ❌ |
 | `MultiFactorAuth` | When a user undergoes MFA | ✓ |
+| `Unregister` | Before a player is unregistered | ✓ |
 
 ## Imported hash algorithms
 In order to support database importing, "imported hash" will be implemented in a "register-and-get" style.
