@@ -127,4 +127,29 @@ While importing a specific database, the importer would identify the passwords i
 
 This is also used by account renaming. When an account is renamed, the hash no longer works as the salt has been changed, and the player has to type the password again. In the meantime, the hash will be stored in the `multiHash` property, with the type being "rename".
 
-In order to provide store extra data other than merely the broad type of algorithm, for example, storing the salt too, types can be appended with a _suffix_, separated by a `;`.
+Apart from the type of algorithm (multiHash type), extra data may be stored per account, for example, the salt. To store the data, the type row is appended with a `;` then a _suffix_.
+
+It is very simple to register a new type of imported hash: `HereAuth::addImportedHash`. The following example registers an imported hash using the whirlpool hash and a salt from the suffix:
+
+```php
+class WhirlpoolHashPlugin extends PluginBase{
+    public function onEnable(){
+        // this plugin should have HereAuth as dependency
+        $plugin = $this->getServer()->getPluginManager()->getPlugin("HereAuth");
+        $plugin->addImportedHash(new WhirlpoolHash);
+    }
+    // in the future, HereAuth should have a method to remove imported hashes. Plugins should remove hashes they registered in onDisable().
+}
+
+class WhirlpoolHash implements ImportedHash{
+    public function getName(){
+        return "whirlpool";
+    }
+
+    public function hash($password, $salt, $suffix){
+        // the $salt argument is the salt used by HereAuth hashes, which is strtolower($playerName).
+        // it is generally useless for imported hashes. (it should actually be removed, but it was too late already)
+        return hash("whirlpool", $suffix . $password . $suffix); // suffix is our salt
+    }
+}
+```
